@@ -72,10 +72,10 @@ final class StageGuard_Security
         if (!$this->is_ip_allowed($current_ip, $allowed_ips)) {
             $message = sprintf(
                 /* translators: %s: Current IP address */
-                esc_html__('Access denied. Your IP address (%s) is not allowed to view this staging site.', 'stageguard'),
-                esc_html($current_ip)
+                __('Access denied. Your IP address (%s) is not allowed to view this staging site.', 'stageguard'),
+                $current_ip
             );
-            wp_die($message, esc_html__('Access Denied', 'stageguard'), ['response' => 403]);
+            wp_die(esc_html($message), esc_html__('Access Denied', 'stageguard'), ['response' => 403]);
         }
     }
 
