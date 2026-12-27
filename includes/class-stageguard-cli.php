@@ -79,7 +79,7 @@ final class StageGuard_CLI
     public function show_log(array $args, array $assoc_args): void
     {
         $lines = isset($assoc_args['lines']) ? (int) $assoc_args['lines'] : 50;
-        $log_file = WP_CONTENT_DIR . '/stageguard-log.txt';
+        $log_file = StageGuard::get_instance()->get_log_file();
 
         if (!file_exists($log_file)) {
             WP_CLI::error('Log file does not exist.');

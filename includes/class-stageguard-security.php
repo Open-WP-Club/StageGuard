@@ -38,18 +38,17 @@ final class StageGuard_Security
             return;
         }
 
-        if (is_user_logged_in() || defined('DOING_CRON')) {
+        if (is_user_logged_in() || wp_doing_cron() || (defined('WP_CLI') && WP_CLI)) {
             return;
         }
 
-        $current_url = $this->get_current_url();
-        $login_url = wp_login_url();
-
-        // Check if we're not already on the login page to avoid redirect loops
-        if (!str_contains($current_url, $login_url)) {
-            wp_safe_redirect(add_query_arg('redirect_to', urlencode($current_url), $login_url));
-            exit;
+        // Never redirect the login page itself.
+        if (($GLOBALS['pagenow'] ?? '') === 'wp-login.php') {
+            return;
         }
+
+        wp_safe_redirect(wp_login_url($this->get_current_url()));
+        exit;
     }
 
     /**
@@ -86,7 +85,8 @@ final class StageGuard_Security
     {
         $protocol = is_ssl() ? 'https' : 'http';
         $host = isset($_SERVER['HTTP_HOST']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) : '';
-        $request_uri = isset($_SERVER['REQUEST_URI']) ? sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])) : '';
+        // esc_url_raw keeps percent-encoded characters, which sanitize_text_field strips.
+        $request_uri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
 
         return $protocol . '://' . $host . $request_uri;
     }

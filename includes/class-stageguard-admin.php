@@ -202,7 +202,21 @@ final class StageGuard_Admin
                 $config_content
             );
         } else {
-            $config_content .= PHP_EOL . "define('$constant', $value_to_put);";
+            // Must go before wp-settings.php is loaded: appended after it, the
+            // constant comes too late and PHP warns that it is already defined.
+            $define = "define('$constant', $value_to_put);" . PHP_EOL;
+            $count = 0;
+            $config_content = preg_replace(
+                "/^(\/\*\s*That's all, stop editing!|require_once\s*\(?\s*ABSPATH\s*\.\s*['\"]wp-settings\.php)/m",
+                addcslashes($define, '\\$') . '$1',
+                $config_content,
+                1,
+                $count
+            );
+            if ($count === 0) {
+                add_settings_error('stageguard', 'file_not_updated', __('Could not find where to add the setting in wp-config.php.', 'stageguard'));
+                return false;
+            }
         }
 
         if (file_put_contents($wp_config_file, $config_content) === false) {

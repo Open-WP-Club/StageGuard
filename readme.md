@@ -20,7 +20,7 @@ StageGuard is a WordPress plugin designed to clearly indicate and manage a stagi
   - Automatic localhost whitelisting for safety
   - Smart proxy header detection (X-Forwarded-For, X-Real-IP)
 - Filters robots.txt to discourage search engine indexing (no physical file modification)
-- Catches and logs emails sent from the staging environment
+- Catches and logs emails sent from the staging environment: no email is sent, Cc and Bcc copies included
 - Includes WP-CLI commands for managing the plugin
 - Clean, modular architecture with separated concerns
 
@@ -85,10 +85,9 @@ The system automatically whitelists `127.0.0.1` and `::1` (localhost) for safety
 
 ## Viewing Logs
 
-You can view the StageGuard logs in two ways:
+Use `wp stageguard show_log` to view the log in the terminal.
 
-1. **Admin Interface**: Go to Settings > StageGuard Logs in the WordPress admin area.
-2. **WP-CLI**: Use the command `wp stageguard show_log` to view logs in the terminal.
+The log is kept in `wp-content/uploads/stageguard/` under a random file name, with an `.htaccess` that denies web access. It holds email addresses and user names, so it is not served the way `wp-content/stageguard-log.txt` of earlier versions was; that file is moved there and deleted.
 
 ## WP-CLI Commands
 
@@ -105,7 +104,7 @@ StageGuard supports the following WP-CLI commands:
 
 If you're having issues with StageGuard, check the following:
 
-1. **Logging Issues**: Ensure that the web server has write permissions to the `wp-content` directory for logging.
+1. **Logging Issues**: Ensure that the web server has write permissions to the `wp-content/uploads` directory for logging.
 2. **Staging Indicator Not Showing**: Check if your theme is properly loading the `wp_head` action.
 3. **Password Protection Not Working**: Make sure you're not already logged in to WordPress. The protection only affects non-authenticated users.
 4. **IP Restriction Issues**:
