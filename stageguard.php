@@ -5,7 +5,7 @@
  * Tested up to: 7.1.4
  * Plugin URI: https://github.com/Open-WP-Club/StageGuard/
  * Description: Manages staging environment, including Coming Soon mode, search engine visibility, staging indicator, debug mode toggle, and robots.txt modification.
- * Version: 1.1.2
+ * Version: 1.2.0
  * Author: OpenWPClub.com
  * Author URI: https://openwpclub.com
  * License: GPL-2.0-or-later
