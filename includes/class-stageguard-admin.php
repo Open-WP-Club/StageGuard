@@ -100,6 +100,7 @@ final class StageGuard_Admin
         update_option('stageguard_password_protection', $password_protection);
         update_option('stageguard_ip_restriction', $ip_restriction);
         update_option('stageguard_allowed_ips', $allowed_ips);
+        update_option('stageguard_keep_data', isset($_POST['stageguard_keep_data']) ? 'yes' : 'no');
 
         // Update wp-config.php
         $this->update_wp_config('WP_DEBUG', $debug_mode);
@@ -163,6 +164,16 @@ final class StageGuard_Admin
                                 <br>
                                 <?php esc_html_e('Your current IP address is:', 'stageguard'); ?> <strong><?php echo esc_html($current_user_ip); ?></strong>
                             </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><?php esc_html_e( 'Uninstall', 'stageguard' ); ?></th>
+                        <td>
+                            <label>
+                                <input type="checkbox" name="stageguard_keep_data" value="yes" <?php checked( 'yes', get_option( 'stageguard_keep_data' ) ); ?> />
+                                <?php esc_html_e( 'Keep data when the plugin is deleted', 'stageguard' ); ?>
+                            </label>
+                            <p class="description"><?php esc_html_e( 'When unticked, deleting the plugin from the Plugins screen also removes its settings and data.', 'stageguard' ); ?></p>
                         </td>
                     </tr>
                 </table>
