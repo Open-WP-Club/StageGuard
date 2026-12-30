@@ -39,6 +39,7 @@ final class StageGuard_Admin {
 	 * Display plugin activation error notice
 	 */
 	public function stageguard_activation_notice(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- notice flag set by this plugin's own redirect.
 		if ( isset( $_GET['stageguard_activation_error'] ) && sanitize_text_field( wp_unslash( $_GET['stageguard_activation_error'] ) ) === 'true' ) {
 			echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__( 'This plugin cannot be activated in the staging environment. Please deactivate StageGuard to enable this plugin.', 'stageguard' ) . '</p></div>';
 		}
@@ -84,6 +85,9 @@ final class StageGuard_Admin {
 	 * Save settings from form submission
 	 */
 	private function save_settings(): void {
+		// The caller checks it too; checking here keeps this method safe on its own.
+		check_admin_referer( 'stageguard_settings' );
+
 		$debug_mode          = isset( $_POST['debug_mode'] );
 		$password_protection = isset( $_POST['password_protection'] );
 		$ip_restriction      = isset( $_POST['ip_restriction'] );
