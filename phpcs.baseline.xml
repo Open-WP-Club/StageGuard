@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpcs-baseline version="3.13.6">
+<violation file="includes/class-stageguard-admin.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="106e5d9f8d4e0e59963bdb3e1d007ab5340c0bf8"/>
+<violation file="includes/class-stageguard-admin.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="1c7ba559945c653aa3c4bb0dc047204887802d7f"/>
+<violation file="includes/class-stageguard-admin.php" sniff="WordPress.Security.NonceVerification.Missing" signature="05300fd2540c85b11f46f84df0c6ae512a909fd8"/>
+<violation file="includes/class-stageguard-admin.php" sniff="WordPress.Security.NonceVerification.Missing" signature="1156def833ebb3402f55486959034b461ca17856"/>
+<violation file="includes/class-stageguard-admin.php" sniff="WordPress.Security.NonceVerification.Missing" signature="33bb110816420f0113dd61017aa33e70b0781b44"/>
+<violation file="includes/class-stageguard-admin.php" sniff="WordPress.Security.NonceVerification.Missing" signature="63167001e4b6673c442aea438a945930fc9c2926"/>
+<violation file="includes/class-stageguard-admin.php" sniff="WordPress.Security.NonceVerification.Missing" signature="cd318a8d5eedfd904633c1ddd167d52f07193e61"/>
+<violation file="includes/class-stageguard-admin.php" sniff="WordPress.Security.NonceVerification.Recommended" signature="8118e2cf6d1efef63fa337cd87e71b042842a455"/>
+<violation file="includes/class-stageguard-admin.php" sniff="WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents" signature="1a6199ff3c91d73a7fc20950c753dc90e3ef154f"/>
+<violation file="includes/class-stageguard-admin.php" sniff="WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents" signature="c8a409f0acc6efa458657199f2b8b5dfd8dc9493"/>
+<violation file="includes/class-stageguard-admin.php" sniff="WordPress.WP.AlternativeFunctions.file_system_operations_is_writable" signature="b325059a3235d12c0cd7799bd7b596c447c48b27"/>
+<violation file="includes/class-stageguard-cli.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="0aee7cd19aa451e19f97de78c3bd6945ef285ac7"/>
+<violation file="includes/class-stageguard-cli.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="4e4d08f2a8505bf6488167772d0a4927d1b28ac2"/>
+<violation file="includes/class-stageguard-cli.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="5440a369753a8c8cc6b2e6f0e7d27b0a34664aff"/>
+<violation file="includes/class-stageguard-cli.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="6c4b04a91b94861dc904034c8499fd1bc54d13e8"/>
+<violation file="includes/class-stageguard-cli.php" sniff="WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents" signature="5c0d1d2defdf0636e1f7da8b79b3e3ba507ffaa0"/>
+<violation file="includes/class-stageguard-security.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="0c2cae1097124832e271359cb2f7ceff559fcc16"/>
+<violation file="includes/class-stageguard-security.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="163bbbf6af2e1f6c941c4659bd132995dfa50815"/>
+<violation file="includes/class-stageguard-security.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="72c7ff20bc40e7ca4fbf9e473651cd1c87ac5ff6"/>
+<violation file="includes/class-stageguard-security.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="75ff49a16a3c0ce60115493406f3dfe0427bcba5"/>
+<violation file="includes/class-stageguard-security.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="ef5431c65b0aee4facf470ae383c7db84c999386"/>
+<violation file="stageguard.php" sniff="Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed" signature="37779201e0ab5ce8a1895603e24871c027d4ab59"/>
+<violation file="stageguard.php" sniff="Universal.Files.SeparateFunctionsFromOO.Mixed" signature="73914e1aaf94cdd08cdce770a3317423377cc911"/>
+<violation file="stageguard.php" sniff="Universal.NamingConventions.NoReservedKeywordParameterNames.publicFound" signature="37779201e0ab5ce8a1895603e24871c027d4ab59"/>
+<violation file="stageguard.php" sniff="Universal.NamingConventions.NoReservedKeywordParameterNames.returnFound" signature="4d5a68d68e1f5ddc5aa5aa3dc055f9ed82a7c4ad"/>
+<violation file="stageguard.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="9166a7b7093b6ef318e436c6b16866e360ab4381"/>
+<violation file="stageguard.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="1011e762b2b0a2a1e71215e642e43e3c35ec0af3"/>
+<violation file="stageguard.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="fddc43931f6ae76c40532ea5d741c299794d33ff"/>
+<violation file="stageguard.php" sniff="WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents" signature="6b07176bc33982f4705de10237ff6509b7c4bb06"/>
+<violation file="stageguard.php" sniff="WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents" signature="4044d097f8992a5929398692b082d916d2ae02a3"/>
+<violation file="stageguard.php" sniff="WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents" signature="4f1343ee65042d6369f3d45531753be68d9e1dac"/>
+<violation file="stageguard.php" sniff="WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents" signature="6ffee8e1d371ac7a41e7f71f47e1b87c50e334ef"/>
+<violation file="stageguard.php" sniff="WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents" signature="8a53ee2d33162288948a12e0dd22bef23629f0aa"/>
+</phpcs-baseline>
+

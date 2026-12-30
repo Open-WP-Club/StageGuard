@@ -8,286 +8,275 @@
 
 declare(strict_types=1);
 
-if (!defined('ABSPATH')) {
-    exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
 /**
  * StageGuard Security class
  */
-final class StageGuard_Security
-{
-    /** @var array<int, string> Default allowed IPs (localhost) */
-    private const DEFAULT_ALLOWED_IPS = ['127.0.0.1', '::1'];
+final class StageGuard_Security {
 
-    /**
-     * Initialize security features
-     */
-    public function __construct()
-    {
-        add_action('init', $this->password_protect_staging(...), 1);
-        add_action('init', $this->ip_restrict_staging(...), 1);
-    }
+	/** @var array<int, string> Default allowed IPs (localhost) */
+	private const DEFAULT_ALLOWED_IPS = [ '127.0.0.1', '::1' ];
 
-    /**
-     * Password protect staging site by redirecting to login
-     */
-    public function password_protect_staging(): void
-    {
-        if (!get_option('stageguard_password_protection', false)) {
-            return;
-        }
+	/**
+	 * Initialize security features
+	 */
+	public function __construct() {
+		add_action( 'init', $this->password_protect_staging( ... ), 1 );
+		add_action( 'init', $this->ip_restrict_staging( ... ), 1 );
+	}
 
-        if (is_user_logged_in() || wp_doing_cron() || (defined('WP_CLI') && WP_CLI)) {
-            return;
-        }
+	/**
+	 * Password protect staging site by redirecting to login
+	 */
+	public function password_protect_staging(): void {
+		if ( ! get_option( 'stageguard_password_protection', false ) ) {
+			return;
+		}
 
-        // Never redirect the login page itself.
-        if (($GLOBALS['pagenow'] ?? '') === 'wp-login.php') {
-            return;
-        }
+		if ( is_user_logged_in() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+			return;
+		}
 
-        wp_safe_redirect(wp_login_url($this->get_current_url()));
-        exit;
-    }
+		// Never redirect the login page itself.
+		if ( ( $GLOBALS['pagenow'] ?? '' ) === 'wp-login.php' ) {
+			return;
+		}
 
-    /**
-     * Restrict access by IP address
-     */
-    public function ip_restrict_staging(): void
-    {
-        if (!get_option('stageguard_ip_restriction', false)) {
-            return;
-        }
+		wp_safe_redirect( wp_login_url( $this->get_current_url() ) );
+		exit;
+	}
 
-        // Skip if user is logged in
-        if (is_user_logged_in()) {
-            return;
-        }
+	/**
+	 * Restrict access by IP address
+	 */
+	public function ip_restrict_staging(): void {
+		if ( ! get_option( 'stageguard_ip_restriction', false ) ) {
+			return;
+		}
 
-        $current_ip = $this->get_client_ip();
-        $allowed_ips = $this->get_allowed_ips();
+		// Skip if user is logged in
+		if ( is_user_logged_in() ) {
+			return;
+		}
 
-        if (!$this->is_ip_allowed($current_ip, $allowed_ips)) {
-            $message = sprintf(
-                /* translators: %s: Current IP address */
-                __('Access denied. Your IP address (%s) is not allowed to view this staging site.', 'stageguard'),
-                $current_ip
-            );
-            wp_die(esc_html($message), esc_html__('Access Denied', 'stageguard'), ['response' => 403]);
-        }
-    }
+		$current_ip  = $this->get_client_ip();
+		$allowed_ips = $this->get_allowed_ips();
 
-    /**
-     * Get current URL
-     */
-    private function get_current_url(): string
-    {
-        $protocol = is_ssl() ? 'https' : 'http';
-        $host = isset($_SERVER['HTTP_HOST']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) : '';
-        // esc_url_raw keeps percent-encoded characters, which sanitize_text_field strips.
-        $request_uri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
+		if ( ! $this->is_ip_allowed( $current_ip, $allowed_ips ) ) {
+			$message = sprintf(
+				/* translators: %s: Current IP address */
+				__( 'Access denied. Your IP address (%s) is not allowed to view this staging site.', 'stageguard' ),
+				$current_ip
+			);
+			wp_die( esc_html( $message ), esc_html__( 'Access Denied', 'stageguard' ), [ 'response' => 403 ] );
+		}
+	}
 
-        return $protocol . '://' . $host . $request_uri;
-    }
+	/**
+	 * Get current URL
+	 */
+	private function get_current_url(): string {
+		$protocol = is_ssl() ? 'https' : 'http';
+		$host     = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
+		// esc_url_raw keeps percent-encoded characters, which sanitize_text_field strips.
+		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 
-    /**
-     * Get client IP address
-     */
-    private function get_client_ip(): string
-    {
-        // Try to get real IP if behind proxy (with validation)
-        $ip_keys = ['REMOTE_ADDR', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP'];
+		return $protocol . '://' . $host . $request_uri;
+	}
 
-        foreach ($ip_keys as $key) {
-            if (!isset($_SERVER[$key])) {
-                continue;
-            }
+	/**
+	 * Get client IP address
+	 */
+	private function get_client_ip(): string {
+		// Try to get real IP if behind proxy (with validation)
+		$ip_keys = [ 'REMOTE_ADDR', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP' ];
 
-            $ip = sanitize_text_field(wp_unslash($_SERVER[$key]));
+		foreach ( $ip_keys as $key ) {
+			if ( ! isset( $_SERVER[ $key ] ) ) {
+				continue;
+			}
 
-            // For X-Forwarded-For, take the first IP (client IP)
-            if (str_contains($ip, ',')) {
-                $ips = explode(',', $ip);
-                $ip = trim($ips[0]);
-            }
+			$ip = sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) );
 
-            // Validate IP format
-            if (!filter_var($ip, FILTER_VALIDATE_IP)) {
-                continue;
-            }
+			// For X-Forwarded-For, take the first IP (client IP)
+			if ( str_contains( $ip, ',' ) ) {
+				$ips = explode( ',', $ip );
+				$ip  = trim( $ips[0] );
+			}
 
-            // Only trust proxy headers from private network IPs
-            if ($key !== 'REMOTE_ADDR' && !$this->is_private_ip($ip)) {
-                continue;
-            }
+			// Validate IP format
+			if ( ! filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+				continue;
+			}
 
-            return $ip;
-        }
+			// Only trust proxy headers from private network IPs
+			if ( $key !== 'REMOTE_ADDR' && ! $this->is_private_ip( $ip ) ) {
+				continue;
+			}
 
-        return '';
-    }
+			return $ip;
+		}
 
-    /**
-     * Check if IP is a private network IP
-     */
-    private function is_private_ip(string $ip): bool
-    {
-        return !filter_var(
-            $ip,
-            FILTER_VALIDATE_IP,
-            FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
-        );
-    }
+		return '';
+	}
 
-    /**
-     * Get allowed IPs from settings
-     *
-     * @return array<int, string>
-     */
-    private function get_allowed_ips(): array
-    {
-        $allowed_ips_raw = get_option('stageguard_allowed_ips', '');
-        $allowed_ips = explode("\n", $allowed_ips_raw);
-        $allowed_ips = array_map('trim', $allowed_ips);
-        $allowed_ips = array_filter($allowed_ips);
+	/**
+	 * Check if IP is a private network IP
+	 */
+	private function is_private_ip( string $ip ): bool {
+		return ! filter_var(
+			$ip,
+			FILTER_VALIDATE_IP,
+			FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
+		);
+	}
 
-        return [...self::DEFAULT_ALLOWED_IPS, ...$allowed_ips];
-    }
+	/**
+	 * Get allowed IPs from settings
+	 *
+	 * @return array<int, string>
+	 */
+	private function get_allowed_ips(): array {
+		$allowed_ips_raw = get_option( 'stageguard_allowed_ips', '' );
+		$allowed_ips     = explode( "\n", $allowed_ips_raw );
+		$allowed_ips     = array_map( 'trim', $allowed_ips );
+		$allowed_ips     = array_filter( $allowed_ips );
 
-    /**
-     * Check if an IP address is allowed
-     *
-     * @param string $ip The IP to check
-     * @param array<int, string> $allowed_ips Array of allowed IPs/ranges
-     */
-    private function is_ip_allowed(string $ip, array $allowed_ips): bool
-    {
-        if ($ip === '') {
-            return false;
-        }
+		return [ ...self::DEFAULT_ALLOWED_IPS, ...$allowed_ips ];
+	}
 
-        foreach ($allowed_ips as $allowed) {
-            // Exact match
-            if ($ip === $allowed) {
-                return true;
-            }
+	/**
+	 * Check if an IP address is allowed
+	 *
+	 * @param string $ip The IP to check
+	 * @param array<int, string> $allowed_ips Array of allowed IPs/ranges
+	 */
+	private function is_ip_allowed( string $ip, array $allowed_ips ): bool {
+		if ( $ip === '' ) {
+			return false;
+		}
 
-            // CIDR notation (e.g., 192.168.1.0/24)
-            if (str_contains($allowed, '/') && $this->ip_in_cidr($ip, $allowed)) {
-                return true;
-            }
+		foreach ( $allowed_ips as $allowed ) {
+			// Exact match
+			if ( $ip === $allowed ) {
+				return true;
+			}
 
-            // IP range (e.g., 192.168.1.1-192.168.1.10)
-            if (str_contains($allowed, '-') && $this->ip_in_range($ip, $allowed)) {
-                return true;
-            }
-        }
+			// CIDR notation (e.g., 192.168.1.0/24)
+			if ( str_contains( $allowed, '/' ) && $this->ip_in_cidr( $ip, $allowed ) ) {
+				return true;
+			}
 
-        return false;
-    }
+			// IP range (e.g., 192.168.1.1-192.168.1.10)
+			if ( str_contains( $allowed, '-' ) && $this->ip_in_range( $ip, $allowed ) ) {
+				return true;
+			}
+		}
 
-    /**
-     * Check if IP is in CIDR range
-     */
-    private function ip_in_cidr(string $ip, string $cidr): bool
-    {
-        $parts = explode('/', $cidr);
-        if (count($parts) !== 2) {
-            return false;
-        }
+		return false;
+	}
 
-        [$subnet, $mask_str] = $parts;
+	/**
+	 * Check if IP is in CIDR range
+	 */
+	private function ip_in_cidr( string $ip, string $cidr ): bool {
+		$parts = explode( '/', $cidr );
+		if ( count( $parts ) !== 2 ) {
+			return false;
+		}
 
-        // Validate CIDR format
-        if (!filter_var($subnet, FILTER_VALIDATE_IP)) {
-            return false;
-        }
+		[$subnet, $mask_str] = $parts;
 
-        $mask = (int) $mask_str;
+		// Validate CIDR format
+		if ( ! filter_var( $subnet, FILTER_VALIDATE_IP ) ) {
+			return false;
+		}
 
-        // Determine if IPv4 or IPv6
-        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
-            if ($mask < 0 || $mask > 32) {
-                return false;
-            }
+		$mask = (int) $mask_str;
 
-            $ip_long = ip2long($ip);
-            $subnet_long = ip2long($subnet);
+		// Determine if IPv4 or IPv6
+		if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
+			if ( $mask < 0 || $mask > 32 ) {
+				return false;
+			}
 
-            if ($ip_long === false || $subnet_long === false) {
-                return false;
-            }
+			$ip_long     = ip2long( $ip );
+			$subnet_long = ip2long( $subnet );
 
-            $mask_long = -1 << (32 - $mask);
+			if ( $ip_long === false || $subnet_long === false ) {
+				return false;
+			}
 
-            return ($ip_long & $mask_long) === ($subnet_long & $mask_long);
-        }
+			$mask_long = -1 << ( 32 - $mask );
 
-        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
-            if ($mask < 0 || $mask > 128) {
-                return false;
-            }
+			return ( $ip_long & $mask_long ) === ( $subnet_long & $mask_long );
+		}
 
-            return $this->ipv6_in_cidr($ip, $subnet, $mask);
-        }
+		if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+			if ( $mask < 0 || $mask > 128 ) {
+				return false;
+			}
 
-        return false;
-    }
+			return $this->ipv6_in_cidr( $ip, $subnet, $mask );
+		}
 
-    /**
-     * Check if IPv6 is in CIDR range
-     */
-    private function ipv6_in_cidr(string $ip, string $subnet, int $mask): bool
-    {
-        $ip_bin = inet_pton($ip);
-        $subnet_bin = inet_pton($subnet);
+		return false;
+	}
 
-        if ($ip_bin === false || $subnet_bin === false) {
-            return false;
-        }
+	/**
+	 * Check if IPv6 is in CIDR range
+	 */
+	private function ipv6_in_cidr( string $ip, string $subnet, int $mask ): bool {
+		$ip_bin     = inet_pton( $ip );
+		$subnet_bin = inet_pton( $subnet );
 
-        $ip_bits = '';
-        $subnet_bits = '';
+		if ( $ip_bin === false || $subnet_bin === false ) {
+			return false;
+		}
 
-        for ($i = 0, $len = strlen($ip_bin); $i < $len; $i++) {
-            $ip_bits .= str_pad(decbin(ord($ip_bin[$i])), 8, '0', STR_PAD_LEFT);
-            $subnet_bits .= str_pad(decbin(ord($subnet_bin[$i])), 8, '0', STR_PAD_LEFT);
-        }
+		$ip_bits     = '';
+		$subnet_bits = '';
 
-        return substr($ip_bits, 0, $mask) === substr($subnet_bits, 0, $mask);
-    }
+		for ( $i = 0, $len = strlen( $ip_bin ); $i < $len; $i++ ) {
+			$ip_bits     .= str_pad( decbin( ord( $ip_bin[ $i ] ) ), 8, '0', STR_PAD_LEFT );
+			$subnet_bits .= str_pad( decbin( ord( $subnet_bin[ $i ] ) ), 8, '0', STR_PAD_LEFT );
+		}
 
-    /**
-     * Check if IP is in range
-     */
-    private function ip_in_range(string $ip, string $range): bool
-    {
-        $parts = explode('-', $range);
-        if (count($parts) !== 2) {
-            return false;
-        }
+		return substr( $ip_bits, 0, $mask ) === substr( $subnet_bits, 0, $mask );
+	}
 
-        [$start_ip, $end_ip] = array_map('trim', $parts);
+	/**
+	 * Check if IP is in range
+	 */
+	private function ip_in_range( string $ip, string $range ): bool {
+		$parts = explode( '-', $range );
+		if ( count( $parts ) !== 2 ) {
+			return false;
+		}
 
-        // Validate IPs
-        if (!filter_var($start_ip, FILTER_VALIDATE_IP) || !filter_var($end_ip, FILTER_VALIDATE_IP)) {
-            return false;
-        }
+		[$start_ip, $end_ip] = array_map( 'trim', $parts );
 
-        // Only support IPv4 ranges for simplicity
-        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
-            return false;
-        }
+		// Validate IPs
+		if ( ! filter_var( $start_ip, FILTER_VALIDATE_IP ) || ! filter_var( $end_ip, FILTER_VALIDATE_IP ) ) {
+			return false;
+		}
 
-        $ip_long = ip2long($ip);
-        $start_long = ip2long($start_ip);
-        $end_long = ip2long($end_ip);
+		// Only support IPv4 ranges for simplicity
+		if ( ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
+			return false;
+		}
 
-        if ($ip_long === false || $start_long === false || $end_long === false) {
-            return false;
-        }
+		$ip_long    = ip2long( $ip );
+		$start_long = ip2long( $start_ip );
+		$end_long   = ip2long( $end_ip );
 
-        return $ip_long >= $start_long && $ip_long <= $end_long;
-    }
+		if ( $ip_long === false || $start_long === false || $end_long === false ) {
+			return false;
+		}
+
+		return $ip_long >= $start_long && $ip_long <= $end_long;
+	}
 }
