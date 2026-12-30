@@ -21,6 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+define( 'STAGEGUARD_VERSION', '1.2.0' );
+
 // Load required classes
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-stageguard-admin.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-stageguard-security.php';
