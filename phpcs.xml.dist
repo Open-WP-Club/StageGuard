@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<ruleset name="stageguard">
+	<description>Coding standard for stageguard: the shared Open WP Club rules.</description>
+
+	<file>stageguard.php</file>
+	<file>uninstall.php</file>
+	<file>includes</file>
+
+	<rule ref="OpenWPClub"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="stageguard"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="stageguard"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
