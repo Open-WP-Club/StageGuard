@@ -2,12 +2,6 @@
 <phpcs-baseline version="3.13.6">
 <violation file="includes/class-stageguard-admin.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="106e5d9f8d4e0e59963bdb3e1d007ab5340c0bf8"/>
 <violation file="includes/class-stageguard-admin.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="1c7ba559945c653aa3c4bb0dc047204887802d7f"/>
-<violation file="includes/class-stageguard-admin.php" sniff="WordPress.Security.NonceVerification.Missing" signature="05300fd2540c85b11f46f84df0c6ae512a909fd8"/>
-<violation file="includes/class-stageguard-admin.php" sniff="WordPress.Security.NonceVerification.Missing" signature="1156def833ebb3402f55486959034b461ca17856"/>
-<violation file="includes/class-stageguard-admin.php" sniff="WordPress.Security.NonceVerification.Missing" signature="33bb110816420f0113dd61017aa33e70b0781b44"/>
-<violation file="includes/class-stageguard-admin.php" sniff="WordPress.Security.NonceVerification.Missing" signature="63167001e4b6673c442aea438a945930fc9c2926"/>
-<violation file="includes/class-stageguard-admin.php" sniff="WordPress.Security.NonceVerification.Missing" signature="cd318a8d5eedfd904633c1ddd167d52f07193e61"/>
-<violation file="includes/class-stageguard-admin.php" sniff="WordPress.Security.NonceVerification.Recommended" signature="8118e2cf6d1efef63fa337cd87e71b042842a455"/>
 <violation file="includes/class-stageguard-admin.php" sniff="WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents" signature="1a6199ff3c91d73a7fc20950c753dc90e3ef154f"/>
 <violation file="includes/class-stageguard-admin.php" sniff="WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents" signature="c8a409f0acc6efa458657199f2b8b5dfd8dc9493"/>
 <violation file="includes/class-stageguard-admin.php" sniff="WordPress.WP.AlternativeFunctions.file_system_operations_is_writable" signature="b325059a3235d12c0cd7799bd7b596c447c48b27"/>
